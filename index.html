@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gilberto Cedillo Soto — Cybersecurity</title>
+<meta name="description" content="Gilberto Abisaid Cedillo Soto — BYU-Idaho Cybersecurity senior, CompTIA Security+ certified. Seeking Summer 2027 cybersecurity internship and entry-level roles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050505; --bg2:#0b0b0d; --card:#101014; --line:#232329;
+  --text:#f2f2f2; --muted:#9a9aa3; --accent:#ffffff; --glow:rgba(255,255,255,.14);
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --sans:'Space Grotesk',system-ui,-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);overflow-x:hidden}
+::selection{background:#fff;color:#000}
+a{color:inherit;text-decoration:none}
+
+/* ---------- LOADER ---------- */
+#loader{position:fixed;inset:0;background:#000;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .7s ease,visibility .7s}
+#loader.done{opacity:0;visibility:hidden}
+#load-pct{font-family:var(--mono);font-size:clamp(4rem,14vw,9rem);font-weight:600;letter-spacing:-.03em;line-height:1}
+#load-bar-wrap{width:min(420px,80vw);height:2px;background:#222;margin-top:28px;overflow:hidden}
+#load-bar{height:100%;width:0%;background:#fff;transition:width .12s linear}
+#load-label{font-family:var(--mono);font-size:.72rem;letter-spacing:.35em;color:var(--muted);margin-top:18px;text-transform:uppercase}
+
+/* ---------- BACKGROUND FX ---------- */
+.grid-bg{position:fixed;inset:0;z-index:-2;background:
+  linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 100%)}
+#cursor-glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:-1;
+  background:radial-gradient(circle,rgba(255,255,255,.07),transparent 65%);
+  transform:translate(-50%,-50%);left:50%;top:30%}
+
+/* ---------- NAV ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;
+  padding:18px clamp(20px,5vw,56px);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(5,5,5,.55);border-bottom:1px solid rgba(255,255,255,.06)}
+.logo{font-family:var(--mono);font-weight:600;letter-spacing:.12em;font-size:.95rem}
+.logo span{color:var(--muted)}
+.nav-links{display:flex;gap:clamp(14px,3vw,34px);font-family:var(--mono);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase}
+.nav-links a{color:var(--muted);transition:color .25s}
+.nav-links a:hover{color:#fff}
+@media(max-width:640px){.nav-links a:nth-child(2),.nav-links a:nth-child(4){display:none}}
+
+/* ---------- LAYOUT ---------- */
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+section{padding:clamp(70px,11vw,130px) 0}
+.sec-tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.4em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.sec-tag::before{content:'// ';color:#fff}
+h2{font-size:clamp(2rem,5.5vw,3.4rem);font-weight:700;letter-spacing:-.02em;line-height:1.05;margin-bottom:20px}
+.lead{color:var(--muted);font-size:clamp(1rem,2vw,1.15rem);line-height:1.75;max-width:680px}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ---------- HERO ---------- */
+#hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:120px;position:relative}
+.hero-status{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:8px 16px;width:fit-content;margin-bottom:34px}
+.dot{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 var(--glow);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.35)}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+h1{font-size:clamp(2.9rem,9.5vw,7rem);font-weight:700;line-height:.98;letter-spacing:-.03em;text-transform:uppercase}
+h1 .outline{color:transparent;-webkit-text-stroke:1.5px #fff}
+.hero-role{font-family:var(--mono);font-size:clamp(.95rem,2.6vw,1.3rem);color:var(--muted);margin-top:26px;min-height:1.6em}
+.hero-role .cursor{display:inline-block;width:9px;height:1.05em;background:#fff;vertical-align:text-bottom;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero-sub{color:var(--muted);line-height:1.75;max-width:600px;margin-top:20px;font-size:1.02rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+.btn{font-family:var(--mono);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;padding:15px 28px;border-radius:999px;
+  border:1px solid #fff;transition:all .3s;display:inline-block}
+.btn-solid{background:#fff;color:#000;font-weight:600}
+.btn-solid:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(255,255,255,.18)}
+.btn-ghost{color:#fff;border-color:var(--line)}
+.btn-ghost:hover{border-color:#fff;transform:translateY(-2px)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:clamp(24px,5vw,64px);margin-top:64px;padding-top:34px;border-top:1px solid var(--line)}
+.meta-item .num{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:700;letter-spacing:-.02em}
+.meta-item .lbl{font-family:var(--mono);font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:.66rem;
+  letter-spacing:.4em;text-transform:uppercase;color:var(--muted);animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+/* ---------- MARQUEE ---------- */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:18px 0;background:var(--bg2)}
+.marquee-track{display:flex;gap:0;width:max-content;animation:scroll 30s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{font-family:var(--mono);font-size:.85rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);padding:0 26px;white-space:nowrap}
+.marquee-track span b{color:#fff;font-weight:600}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- CARDS ---------- */
+.grid{display:grid;gap:18px;margin-top:48px}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px;position:relative;overflow:hidden;
+  transition:transform .35s ease,border-color .35s ease}
+.card::before{content:'';position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.07),transparent 65%);
+  opacity:0;transition:opacity .35s;pointer-events:none}
+.card:hover{transform:translateY(-5px);border-color:#3a3a42}
+.card:hover::before{opacity:1}
+.card .idx{font-family:var(--mono);font-size:.7rem;letter-spacing:.3em;color:var(--muted)}
+.card h3{font-size:1.28rem;font-weight:700;margin:14px 0 10px;letter-spacing:-.01em}
+.card p{color:var(--muted);line-height:1.7;font-size:.95rem}
+.card .tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);
+  border-radius:999px;padding:5px 12px;color:var(--muted)}
+.card-link{font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;margin-top:22px;display:inline-block}
+.card-link::after{content:' ↗';transition:margin .25s}
+.card:hover .card-link::after{margin-left:4px}
+
+/* ---------- CERTS ---------- */
+.cert{display:flex;gap:22px;align-items:flex-start}
+.cert-badge{flex:0 0 auto;width:56px;height:56px;border-radius:14px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-weight:600;font-size:.8rem;background:var(--bg2)}
+.cert h3{margin-top:2px}
+.cert .issuer{font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- SKILLS ---------- */
+.skill-group{margin-top:44px}
+.skill-group h3{font-family:var(--mono);font-size:.76rem;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:11px 20px;font-size:.95rem;transition:all .25s;cursor:default;background:var(--bg2)}
+.pill:hover{background:#fff;color:#000;transform:translateY(-2px)}
+
+/* ---------- EXPERIENCE ---------- */
+.timeline{margin-top:52px;border-left:1px solid var(--line);padding-left:clamp(24px,4vw,44px);display:flex;flex-direction:column;gap:52px}
+.t-item{position:relative}
+.t-item::before{content:'';position:absolute;left:calc(-1 * clamp(24px,4vw,44px) - 5px);top:8px;width:9px;height:9px;border-radius:50%;
+  background:#000;border:2px solid #fff}
+.t-date{font-family:var(--mono);font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+.t-item h3{font-size:1.45rem;font-weight:700;margin:10px 0 4px}
+.t-org{color:var(--muted);font-size:1rem;margin-bottom:12px}
+.t-item p{color:var(--muted);line-height:1.75;max-width:640px}
+
+/* ---------- CONTACT ---------- */
+#contact{text-align:center}
+#contact h2{font-size:clamp(2.6rem,8vw,5.2rem);text-transform:uppercase}
+#contact .lead{margin:0 auto}
+.contact-links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:44px}
+footer{border-top:1px solid var(--line);padding:34px clamp(20px,5vw,56px);display:flex;flex-wrap:wrap;gap:14px;
+  justify-content:space-between;font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader" aria-hidden="true">
+  <div id="load-pct">0%</div>
+  <div id="load-bar-wrap"><div id="load-bar"></div></div>
+  <div id="load-label">Establishing secure connection</div>
+</div>
+
+<div class="grid-bg"></div>
+<div id="cursor-glow"></div>
+
+<nav>
+  <a class="logo" href="#hero">G.CEDILLO<span>_SEC</span></a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#certifications">Certs</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header id="hero" class="wrap">
+  <div class="hero-status"><span class="dot"></span> Open to Summer 2027 internships</div>
+  <h1>Gilberto<br><span class="outline">Cedillo Soto</span></h1>
+  <div class="hero-role"><span id="typed"></span><span class="cursor"></span></div>
+  <p class="hero-sub">Cybersecurity senior at BYU-Idaho and CompTIA Security+ certified. I build hands-on security
+  projects, study how systems break, and learn how to defend them. Bilingual in English and Spanish, based in Rexburg, Idaho.</p>
+  <div class="hero-cta">
+    <a class="btn btn-solid" href="#projects">View projects</a>
+    <a class="btn btn-ghost" href="https://github.com/gilbertocedillo" target="_blank" rel="noopener">GitHub ↗</a>
+    <a class="btn btn-ghost" href="#contact">Get in touch</a>
+  </div>
+  <div class="hero-meta">
+    <div class="meta-item"><div class="num" data-count="8">0</div><div class="lbl">Security projects</div></div>
+    <div class="meta-item"><div class="num" data-count="3">0</div><div class="lbl">Certifications</div></div>
+    <div class="meta-item"><div class="num">2027</div><div class="lbl">B.S. Cybersecurity</div></div>
+    <div class="meta-item"><div class="num">EN / ES</div><div class="lbl">Bilingual</div></div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</header>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marquee-track">
+    <span><b>Security+</b> Certified</span><span>·</span><span>SOC Fundamentals</span><span>·</span>
+    <span><b>IAM</b> &amp; Access Control</span><span>·</span><span>Network Security</span><span>·</span>
+    <span><b>GRC</b> &amp; Compliance</span><span>·</span><span>IT Support</span><span>·</span>
+    <span><b>Python</b> Automation</span><span>·</span><span>Wireshark</span><span>·</span>
+    <span><b>Snort</b> IDS</span><span>·</span><span>AWS Cloud</span><span>·</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="wrap">
+  <div class="reveal">
+    <div class="sec-tag">01 — About</div>
+    <h2>What I do</h2>
+    <p class="lead">I'm a senior in the B.S. Cybersecurity program at Brigham Young University–Idaho, graduating
+    July 22, 2027. My background combines real IT support experience at the BYU-Idaho IT Service Desk with
+    hands-on security labs and portfolio projects — from phishing investigation and SIEM work to identity and
+    access management. I'm seeking a cybersecurity internship for Summer 2027 and entry-level roles in security
+    operations, GRC, IAM, and IT support.</p>
+  </div>
+  <div class="grid grid-3">
+    <div class="card reveal"><div class="idx">/01</div><h3>Defend</h3>
+      <p>Security operations fundamentals: log analysis, alert triage, phishing investigation, and incident
+      documentation practiced in labs and portfolio projects.</p>
+      <div class="tag-row"><span class="tag">SIEM</span><span class="tag">Snort</span><span class="tag">Wireshark</span></div></div>
+    <div class="card reveal"><div class="idx">/02</div><h3>Govern</h3>
+      <p>Identity, access, and compliance: IAM concepts, access reviews, risk thinking, and security awareness —
+      the bridge between technical controls and business risk.</p>
+      <div class="tag-row"><span class="tag">IAM</span><span class="tag">GRC</span><span class="tag">Access Control</span></div></div>
+    <div class="card reveal"><div class="idx">/03</div><h3>Support</h3>
+      <p>Front-line IT experience resolving account, access, and technical issues for real users — clear
+      communication in English and Spanish, under pressure.</p>
+      <div class="tag-row"><span class="tag">Service Desk</span><span class="tag">Troubleshooting</span><span class="tag">EN / ES</span></div></div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="wrap">
+  <div class="reveal">
+    <div class="sec-tag">02 — Certifications</div>
+    <h2>Verified credentials</h2>
+  </div>
+  <div class="grid grid-3">
+    <div class="card cert reveal"><div class="cert-badge">S+</div>
+      <div><div class="issuer">CompTIA</div><h3>Security+</h3>
+      <p>Industry-standard certification covering threats, architecture, operations, and governance.</p></div></div>
+    <div class="card cert reveal"><div class="cert-badge">MS</div>
+      <div><div class="issuer">Microsoft</div><h3>Cybersecurity Analyst Professional</h3>
+      <p>Professional certificate in security operations, identity, and Microsoft security tooling.</p></div></div>
+    <div class="card cert reveal"><div class="cert-badge">G</div>
+      <div><div class="issuer">Google</div><h3>Cybersecurity Professional</h3>
+      <p>Professional certificate covering SOC workflows, Linux, SQL, and Python for security.</p></div></div>
+  </div>
+  <p class="lead reveal" style="margin-top:28px;font-size:.95rem">Also: CCNA-level networking knowledge (coursework and self-study).</p>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="wrap">
+  <div class="reveal">
+    <div class="sec-tag">03 — Projects</div>
+    <h2>What I build</h2>
+    <p class="lead">Eight public security lab projects on GitHub — each documented with its problem, approach,
+    and validation tests. Lab and portfolio work, not production systems.</p>
+  </div>
+  <div class="grid grid-2">
+    <a class="card reveal" href="https://github.com/gilbertocedillo/soc-detection-engineering-lab" target="_blank" rel="noopener">
+      <div class="idx">01 — DETECTION</div><h3>SOC Detection Engineering Lab</h3>
+      <p>12 Sigma rules with Splunk SPL and Elastic KQL equivalents plus a MITRE ATT&amp;CK Navigator layer.
+      Tests 14/14: every rule fires on the attack corpus, none on benign traffic.</p>
+      <div class="tag-row"><span class="tag">Sigma</span><span class="tag">Splunk</span><span class="tag">MITRE ATT&amp;CK</span></div>
+      <span class="card-link">soc-detection-engineering-lab ↗</span></a>
+    <a class="card reveal" href="https://github.com/gilbertocedillo/aws-n8n-soc-automation" target="_blank" rel="noopener">
+      <div class="idx">02 — SOC AUTOMATION</div><h3>AWS + n8n SOC Automation</h3>
+      <p>Hardened EC2 with Terraform and a Python monitor feeding an n8n workflow: VirusTotal and LLM
+      triage, then Lambda isolation of the instance.</p>
+      <div class="tag-row"><span class="tag">AWS</span><span class="tag">Terraform</span><span class="tag">n8n</span></div>
+      <span class="card-link">aws-n8n-soc-automation ↗</span></a>
+    <a class="card reveal" href="https://github.com/gilbertocedillo/active-directory-attack-defense-lab" target="_blank" rel="noopener">
+      <div class="idx">03 — IDENTITY</div><h3>Active Directory Attack &amp; Defense Lab</h3>
+      <p>Isolated AD lab with BloodHound, Kerberoasting and Pass-the-Hash playbooks, per-attack detections,
+      and hardening: gMSA, tiering, LAPS, signing.</p>
+      <div class="tag-row"><span class="tag">Active Directory</span><span class="tag">BloodHound</span><span class="tag">Hardening</span></div>
+      <span class="card-link">active-directory-attack-defense-lab ↗</span></a>
+    <a class="card reveal" href="https://github.com/gilbertocedillo/aws-cloud-detection-ir" target="_blank" rel="noopener">
+      <div class="idx">04 — CLOUD IR</div><h3>AWS Cloud Detection &amp; IR</h3>
+      <p>CloudTrail Athena queries and a Python analyzer: 7 detections, 0 false positives on the sample log.
+      Vulnerable-vs-secure Terraform pair scanned with a mini-Checkov: 9 findings vs 0.</p>
+      <div class="tag-row"><span class="tag">CloudTrail</span><span class="tag">Python</span><span class="tag">IR Runbooks</span></div>
+      <span class="card-link">aws-cloud-detection-ir ↗</span></a>
+    <a class="card reveal" href="https://github.com/gilbertocedillo/network-firewall-hardening-lab" target="_blank" rel="noopener">
+      <div class="idx">05 — NETWORK</div><h3>Network Firewall Hardening Lab</h3>
+      <p>Zone-based WAN/DMZ/LAN stateful firewall in iptables and nftables, default-deny, NAT/DNAT,
+      anti-spoofing and SSH brute-force protection. Tests 10/10.</p>
+      <div class="tag-row"><span class="tag">iptables</span><span class="tag">nftables</span><span class="tag">Linux</span></div>
+      <span class="card-link">network-firewall-hardening-lab ↗</span></a>
+    <a class="card reveal" href="https://github.com/gilbertocedillo/devsecops-pipeline-n8n-ai" target="_blank" rel="noopener">
+      <div class="idx">06 — DEVSECOPS</div><h3>DevSecOps Pipeline with AI Triage</h3>
+      <p>GitHub Actions running Semgrep and TruffleHog into n8n for LLM validation, ending in an
+      automatic remediation pull request.</p>
+      <div class="tag-row"><span class="tag">GitHub Actions</span><span class="tag">Semgrep</span><span class="tag">TruffleHog</span></div>
+      <span class="card-link">devsecops-pipeline-n8n-ai ↗</span></a>
+    <a class="card reveal" href="https://github.com/gilbertocedillo/cloud-honeypot-cowrie-mitre" target="_blank" rel="noopener">
+      <div class="idx">07 — THREAT INTEL</div><h3>Cloud Honeypot with MITRE Mapping</h3>
+      <p>Cowrie honeypot on EC2 via Terraform, log shipper, VirusTotal enrichment, LLM MITRE mapping,
+      and a Lambda that blocks attackers at NACL/WAF.</p>
+      <div class="tag-row"><span class="tag">Cowrie</span><span class="tag">Terraform</span><span class="tag">MITRE</span></div>
+      <span class="card-link">cloud-honeypot-cowrie-mitre ↗</span></a>
+    <a class="card reveal" href="https://github.com/gilbertocedillo/ai-security-gateway-dlp" target="_blank" rel="noopener">
+      <div class="idx">08 — AI SECURITY</div><h3>AI Security Gateway / DLP</h3>
+      <p>n8n DLP and anti-prompt-injection proxy with a FastAPI reference implementation and 11 tests —
+      guardrails for LLM traffic.</p>
+      <div class="tag-row"><span class="tag">DLP</span><span class="tag">FastAPI</span><span class="tag">Prompt Injection</span></div>
+      <span class="card-link">ai-security-gateway-dlp ↗</span></a>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="wrap">
+  <div class="reveal">
+    <div class="sec-tag">04 — Skills</div>
+    <h2>Toolbox</h2>
+  </div>
+  <div class="skill-group reveal"><h3>Security</h3>
+    <div class="pills"><span class="pill">Security Operations</span><span class="pill">IAM</span><span class="pill">GRC</span>
+    <span class="pill">Network Security</span><span class="pill">Phishing Analysis</span><span class="pill">Incident Documentation</span></div></div>
+  <div class="skill-group reveal"><h3>Tools &amp; Platforms</h3>
+    <div class="pills"><span class="pill">Wireshark</span><span class="pill">Snort</span><span class="pill">AWS</span>
+    <span class="pill">SIEM Labs</span><span class="pill">Sigma</span><span class="pill">Terraform</span>
+    <span class="pill">iptables / nftables</span><span class="pill">Active Directory</span><span class="pill">Git / GitHub</span></div></div>
+  <div class="skill-group reveal"><h3>Languages &amp; Scripting</h3>
+    <div class="pills"><span class="pill">Python</span><span class="pill">SQL</span><span class="pill">Bash</span>
+    <span class="pill">PowerShell</span><span class="pill">HTML / CSS</span></div></div>
+  <div class="skill-group reveal"><h3>Human</h3>
+    <div class="pills"><span class="pill">English — Fluent</span><span class="pill">Spanish — Native</span>
+    <span class="pill">IT Support</span><span class="pill">Continuous Learning</span></div></div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="wrap">
+  <div class="reveal">
+    <div class="sec-tag">05 — Experience &amp; Education</div>
+    <h2>The path so far</h2>
+  </div>
+  <div class="timeline">
+    <div class="t-item reveal">
+      <div class="t-date">Jun 2025 — Mar 2026</div>
+      <h3>IT Service Desk Technician</h3>
+      <div class="t-org">Brigham Young University–Idaho</div>
+      <p>Front-line technical support for students, faculty, and staff: account and access issues, troubleshooting,
+      and ticket triage — the human side of security, practiced daily.</p>
+    </div>
+    <div class="t-item reveal">
+      <div class="t-date">Sep 2025 — Present</div>
+      <h3>Soccer Referee</h3>
+      <div class="t-org">BYU-Idaho Intramurals</div>
+      <p>Officiating intramural soccer: fast decisions, rule enforcement, and calm conflict resolution —
+      skills that transfer directly to incident response.</p>
+    </div>
+    <div class="t-item reveal">
+      <div class="t-date">Apr 2023 — Jul 2027</div>
+      <h3>B.S. Cybersecurity</h3>
+      <div class="t-org">Brigham Young University–Idaho · Senior · Graduating July 22, 2027</div>
+      <p>Coursework across network design, systems security, identity and access management, and security
+      assessment, paired with industry certifications and hands-on labs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="wrap">
+  <div class="reveal">
+    <div class="sec-tag" style="text-align:center">06 — Contact</div>
+    <h2>Let's talk<br><span style="color:transparent;-webkit-text-stroke:1.5px #fff">security</span></h2>
+    <p class="lead">Seeking a cybersecurity internship for Summer 2027 and entry-level roles in security
+    operations, GRC, IAM, and IT support. Based in Rexburg, Idaho — open to relocate.</p>
+    <div class="contact-links">
+      <a class="btn btn-solid" href="mailto:ced23003@byui.edu">ced23003@byui.edu</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/gilberto-cedillo-a75396133" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/gilbertocedillo" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Gilberto Cedillo Soto</span>
+  <span>Rexburg, Idaho</span>
+  <span>EN / ES</span>
+</footer>
+
+<script>
+// ---------- LOADER ----------
+(function(){
+  var pct=document.getElementById('load-pct'),bar=document.getElementById('load-bar'),
+      loader=document.getElementById('loader'),label=document.getElementById('load-label'),
+      labels=['Establishing secure connection','Verifying credentials','Loading projects','Access granted'],
+      n=0;
+  var iv=setInterval(function(){
+    n+=Math.floor(Math.random()*9)+3;
+    if(n>=100){n=100;clearInterval(iv);
+      setTimeout(function(){loader.classList.add('done');startCounters();},320);}
+    pct.textContent=n+'%';bar.style.width=n+'%';
+    label.textContent=labels[Math.min(labels.length-1,Math.floor(n/28))];
+  },85);
+  setTimeout(function(){loader.classList.add('done');startCounters();},3500); // failsafe
+})();
+
+// ---------- TYPEWRITER ----------
+(function(){
+  var roles=['Cybersecurity Analyst','Security+ Certified','SOC · GRC · IAM','IT Support Specialist','Bilingual EN / ES'],
+      el=document.getElementById('typed'),ri=0,ci=0,del=false;
+  function tick(){
+    var word=roles[ri];
+    el.textContent=word.slice(0,ci);
+    if(!del){ci++;if(ci>word.length){del=true;return setTimeout(tick,1700);}}
+    else{ci--;if(ci===0){del=false;ri=(ri+1)%roles.length;}}
+    setTimeout(tick,del?38:72);
+  }
+  setTimeout(tick,1400);
+})();
+
+// ---------- COUNTERS ----------
+var countersDone=false;
+function startCounters(){
+  if(countersDone)return;countersDone=true;
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var target=+el.dataset.count,cur=0;
+    var iv=setInterval(function(){cur++;el.textContent=cur;if(cur>=target)clearInterval(iv);},110);
+  });
+}
+
+// ---------- SCROLL REVEAL ----------
+var io=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+
+// ---------- CARD SPOTLIGHT + CURSOR GLOW ----------
+document.querySelectorAll('.card').forEach(function(card){
+  card.addEventListener('pointermove',function(e){
+    var r=card.getBoundingClientRect();
+    card.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+    card.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+  });
+});
+var glow=document.getElementById('cursor-glow');
+window.addEventListener('pointermove',function(e){
+  glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';
+},{passive:true});
+
+// ---------- MARQUEE LOOP ----------
+var track=document.getElementById('marquee-track');
+track.innerHTML+=track.innerHTML;
+</script>
+</body>
+</html>
